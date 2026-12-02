@@ -13,7 +13,8 @@ import { GuideTab } from '@/components/attendance/GuideTab';
 
 // ביקורת נוכחות — surprise attendance audits of the Ministry of Religion.
 //   מוכנות (ongoing) · קבוצות (who is responsible for whom) → ביקורת (open / live / close) → היסטוריה · הגדרות (ימות)
-// Everyone logged in can watch; opening, marking and closing need write permission.
+// Everyone logged in can watch; opening, marking and closing need canRunAttendance
+// (admin, secretary and — unlike the rest of the app, where he is read-only — the manager).
 
 type Tab = 'ready' | 'squads' | 'audit' | 'history' | 'settings' | 'guide';
 const TABS: { id: Tab; label: string; icon: string }[] = [
@@ -47,8 +48,8 @@ export default function AttendancePage() {
     <>
       <Header title="ביקורת נוכחות" subtitle="ביקורות משרד הדתות" />
       <div className="p-4 md:p-8 space-y-4">
-        {!permissions.canWrite && (
-          <div className="no-print bg-blue-50 border border-blue-200 text-blue-900 rounded-lg p-3 text-sm">👁️ <strong>מצב צפייה בלבד.</strong> פתיחה, סימון וסגירה של ביקורת — למזכירות ולמנהל מערכת.</div>
+        {!permissions.canRunAttendance && (
+          <div className="no-print bg-blue-50 border border-blue-200 text-blue-900 rounded-lg p-3 text-sm">👁️ <strong>מצב צפייה בלבד.</strong> פתיחה, סימון וסגירה של ביקורת — למזכירות ולמנהלים.</div>
         )}
         <div className="no-print flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
           {TABS.map((t) => {
@@ -66,8 +67,8 @@ export default function AttendancePage() {
         </div>
 
         {tab === 'ready' && <ReadinessTab />}
-        {tab === 'squads' && <SquadsTab canWrite={permissions.canWrite} />}
-        {tab === 'audit' && <AuditTab canWrite={permissions.canWrite} userEmail={user?.email || 'משתמש'} onClosed={() => { setHasOpen(false); go('history'); }} />}
+        {tab === 'squads' && <SquadsTab canWrite={permissions.canRunAttendance} />}
+        {tab === 'audit' && <AuditTab canWrite={permissions.canRunAttendance} userEmail={user?.email || 'משתמש'} onClosed={() => { setHasOpen(false); go('history'); }} />}
         {tab === 'history' && <HistoryTab canAdmin={permissions.canDelete} />}
         {tab === 'settings' && <SettingsTab canAdmin={permissions.canDelete} />}
         {tab === 'guide' && <GuideTab />}

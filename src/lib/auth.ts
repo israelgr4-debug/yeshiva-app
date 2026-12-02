@@ -27,6 +27,8 @@ export interface PermissionSet {
   isViewer: boolean;
   isGraduatesOnly: boolean;
   canManageGraduates: boolean; // admin + manager + graduates_only
+  /** ביקורת נוכחות: open / mark / close an audit, groups, robot — admin + secretary + manager */
+  canRunAttendance: boolean;
 }
 
 export function permissionsForRole(role: UserRole | null): PermissionSet {
@@ -45,6 +47,7 @@ export function permissionsForRole(role: UserRole | null): PermissionSet {
     isViewer: r === 'viewer',
     isGraduatesOnly: r === 'graduates_only',
     canManageGraduates: r === 'admin' || r === 'manager' || r === 'graduates_only' || r === 'secretary',
+    canRunAttendance: r === 'admin' || r === 'secretary' || r === 'manager',
   };
 }
 

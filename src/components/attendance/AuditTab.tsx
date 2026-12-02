@@ -72,7 +72,7 @@ function OpenForm({ canWrite, onOpened }: { canWrite: boolean; onOpened: (a: Att
     setBusy(false);
   };
 
-  if (!canWrite) return <SectionCard><EmptyState icon="🛡️" text="אין ביקורת פתוחה כרגע" hint="פתיחת ביקורת — למזכירות ולמנהל מערכת" /></SectionCard>;
+  if (!canWrite) return <SectionCard><EmptyState icon="🛡️" text="אין ביקורת פתוחה כרגע" hint="פתיחת ביקורת — למזכירות ולמנהלים" /></SectionCard>;
   if (!data) return <SectionCard><div className="py-10 text-center text-slate-400">טוען…</div></SectionCard>;
 
   const chip = (on: boolean) => `px-4 py-2 rounded-xl text-sm font-semibold border ${on ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white border-transparent' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}`;

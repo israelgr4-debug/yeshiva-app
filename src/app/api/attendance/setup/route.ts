@@ -137,7 +137,8 @@ export async function POST(req: NextRequest) {
 
   try {
     if (body.action === 'robot') {
-      if (!['admin', 'secretary'].includes(user.role)) return NextResponse.json({ ok: false, error: 'אין הרשאה' }, { status: 403 });
+      // whoever may run an audit (canRunAttendance in lib/auth.ts)
+      if (!['admin', 'secretary', 'manager'].includes(user.role)) return NextResponse.json({ ok: false, error: 'אין הרשאה' }, { status: 403 });
       const { data } = await adminDb().from('attendance_audits').select('*').eq('id', body.auditId).maybeSingle();
       if (!data) return NextResponse.json({ ok: false, error: 'הביקורת לא נמצאה' }, { status: 404 });
       return NextResponse.json(await runRobot(adminDb(), data as AttendanceAudit, 'manual', user.email));

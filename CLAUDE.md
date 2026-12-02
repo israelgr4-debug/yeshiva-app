@@ -199,7 +199,10 @@ public/                         # logo.png + manifest.json (PWA)
 
 5 roles defined in `src/lib/auth.ts`:
 - `admin` - everything + user management + settings + secretary-activity
-- `manager` - **read-only + reports/certificates only** (no writes)
+- `manager` - **read-only + reports/certificates only** (no writes) — EXCEPT ביקורת
+  נוכחות: `canRunAttendance` (admin + secretary + manager) lets him open / mark / close an
+  audit, edit groups and run the robot (manager's request 2026-12-02). ימות settings and
+  deleting an audit stay admin-only.
 - `secretary` - writes + MASAV + one-time collections (no deletes, no settings)
 - `viewer` - read-only, no actions
 - `graduates_only` - only sees /graduates, locked there by AppShell
